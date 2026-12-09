@@ -220,6 +220,15 @@ textarea { resize: vertical; }
 .resumen-datos dd { margin: 0.3rem 0 0; font-size: 1.5rem; font-weight: 800; }
 .nota { color: var(--tinta-suave); font-size: 0.88rem; margin: 0.9rem 0 0; }
 
+/* Coach IA (Code & Tell, docs/specs/coach-ia.md) */
+.coach { margin-bottom: 1.5rem; border-color: var(--acento-oscuro); }
+.coach .encabezado-panel h2 { margin: 0; }
+.coach-consejo {
+  margin: 1rem 0 0; padding: 1rem 1.1rem; border-left: 4px solid var(--acento);
+  border-radius: var(--radio-chico); background: var(--panel-2); color: var(--tinta);
+  font-size: 1.05rem; line-height: 1.6;
+}
+
 /* Paneles */
 .columnas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1.25rem; align-items: start; }
 .panel {

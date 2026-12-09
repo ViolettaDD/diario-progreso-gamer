@@ -262,3 +262,15 @@ GET http://localhost:3000/api/metas/META_ID_2
 
 ### H-08.1: obtener una partida del juego eliminado → 404
 GET http://localhost:3000/api/partidas/PARTIDA_ID
+
+### Coach IA: consejo de un juego con partidas → 200 { consejo, modelo, requestId }
+POST http://localhost:3000/api/videojuegos/VIDEOJUEGO_ID/consejo
+
+### Coach IA: juego inexistente → 404 no_encontrado
+POST http://localhost:3000/api/videojuegos/65afffffffffffffffffffff/consejo
+
+### Coach IA: id mal formado → 400 id_mal_formado
+POST http://localhost:3000/api/videojuegos/abc/consejo
+
+### Coach IA: sin GEMINI_API_KEY en el .env → 503 ia_no_disponible (prueba opcional)
+POST http://localhost:3000/api/videojuegos/VIDEOJUEGO_ID/consejo

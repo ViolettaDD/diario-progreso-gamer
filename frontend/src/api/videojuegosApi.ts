@@ -1,5 +1,5 @@
 import { http } from './http';
-import type { Resumen, Videojuego, VideojuegoInput } from '../tipos';
+import type { Consejo, Resumen, Videojuego, VideojuegoInput } from '../tipos';
 
 const BASE = '/api/videojuegos';
 
@@ -34,4 +34,9 @@ export async function marcarLogro(id: string, logroId: string, obtenido: boolean
   const ruta = `${BASE}/${id}/logros/${logroId}`;
   return (await http<{ videojuego: Videojuego }>(ruta, { method: 'PATCH', body: JSON.stringify({ obtenido }) }))
     .videojuego;
+}
+
+/** Coach de IA: el backend llama a Gemini; la llave nunca llega al navegador. */
+export async function pedirConsejo(id: string): Promise<Consejo> {
+  return http<Consejo>(`${BASE}/${id}/consejo`, { method: 'POST' });
 }

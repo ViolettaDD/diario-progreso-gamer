@@ -3,6 +3,7 @@ import * as servicio from '../services/videojuegos.service';
 import * as partidas from '../services/partidas.service';
 import * as metas from '../services/metas.service';
 import * as progreso from '../services/progreso.service';
+import * as coach from '../services/consejo.service';
 import { queryTexto } from '../validacion';
 
 /** Capa HTTP: traduce peticiones y respuestas. Las reglas y consultas viven en los servicios. */
@@ -90,6 +91,15 @@ export async function listarMetas(req: Request, res: Response, next: NextFunctio
 export async function progresoSemanal(req: Request, res: Response, next: NextFunction) {
   try {
     res.json(await progreso.progresoSemanalDeVideojuego(req.params.id));
+  } catch (e) {
+    next(e);
+  }
+}
+
+/** POST /api/videojuegos/:id/consejo: consejo del coach de IA (docs/specs/coach-ia.md). No se guarda en la base. */
+export async function consejo(req: Request, res: Response, next: NextFunction) {
+  try {
+    res.json({ ...(await coach.consejoDeVideojuego(req.params.id)), requestId: req.id });
   } catch (e) {
     next(e);
   }
