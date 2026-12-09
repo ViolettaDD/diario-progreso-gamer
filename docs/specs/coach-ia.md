@@ -31,10 +31,11 @@ se los envía a un modelo de lenguaje (Gemini, nivel gratuito) y devuelve un con
    el resumen calculado (`calcularResumen`); y las últimas 5 partidas hasta hoy (día, minutos, avance, notas).
 3. Gemini se llama con `fetch` nativo de Node (sin dependencias nuevas). La llave va en el header `x-goog-api-key`,
    nunca en la URL ni en los logs.
-4. La llave y el modelo se leen de `GEMINI_API_KEY` y `GEMINI_MODEL` (por defecto `gemini-flash-latest`).
-   Solo se documentan en `.env.example`.
-5. El consejo es en español, de máximo 80 palabras, y propone **un** siguiente paso concreto
-   (de preferencia un logro pendiente).
+4. La llave y el modelo se leen de `GEMINI_API_KEY` y `GEMINI_MODEL` (por defecto `gemini-flash-lite-latest`,
+   porque `gemini-flash-latest` superó los 30 s en las pruebas). Solo se documentan en `.env.example`.
+5. El consejo es en español, de máximo 90 palabras, con tono directo (sin saludos, halagos ni relleno).
+   Usa los datos del jugador y, con lo que el modelo sabe del juego, sugiere 1 o 2 actividades o logros reales
+   que el jugador no tenga registrados. Si el modelo no conoce el juego, lo dice y se basa solo en los datos.
 6. Frontend: el componente `CoachIA` muestra los estados inicial, cargando, error (con «Reintentar») y consejo.
    El fetch vive en `frontend/src/api/`. Estilos solo con variables de `:root`.
 

@@ -11,7 +11,7 @@ import { armarPromptConsejo, extraerTextoGemini, INSTRUCCION_SISTEMA, MAX_PARTID
  * Junta los datos del juego en MongoDB, arma el prompt (función pura) y llama a Gemini con fetch nativo.
  */
 const URL_GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models';
-const MODELO_POR_DEFECTO = 'gemini-flash-latest';
+const MODELO_POR_DEFECTO = 'gemini-flash-lite-latest';
 const LIMITE_MS = 30_000;
 
 export async function consejoDeVideojuego(videojuegoId: string) {
