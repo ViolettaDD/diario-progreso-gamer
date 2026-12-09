@@ -12,7 +12,7 @@ import { armarPromptConsejo, extraerTextoGemini, INSTRUCCION_SISTEMA, MAX_PARTID
  */
 const URL_GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models';
 const MODELO_POR_DEFECTO = 'gemini-flash-latest';
-const LIMITE_MS = 20_000;
+const LIMITE_MS = 30_000;
 
 export async function consejoDeVideojuego(videojuegoId: string) {
   const juego = await obtener(videojuegoId); // id mal formado → 400, inexistente → 404
@@ -69,8 +69,15 @@ async function pedirAGemini(prompt: string, modelo: string): Promise<string> {
       }),
       signal: AbortSignal.timeout(LIMITE_MS),
     });
-  } catch {
-    throw new ApiError(503, 'El coach de IA tardó demasiado en responder. Inténtalo de nuevo.', 'ia_no_disponible');
+  } catch (e) {
+    // Solo en el servidor: separa «Gemini tardó» de «no hubo conexión» (DNS, red, proxy). Nunca se imprime la llave.
+    const nombre = e instanceof Error ? e.name : 'Desconocido';
+    const causa = (e as { cause?: { code?: unknown; message?: unknown } })?.cause;
+    console.error({ origen: 'gemini', modelo, error: nombre, causa: causa?.code ?? causa?.message ?? String(e) });
+    if (nombre === 'TimeoutError' || nombre === 'AbortError') {
+      throw new ApiError(503, 'El coach de IA tardó demasiado en responder. Inténtalo de nuevo.', 'ia_no_disponible');
+    }
+    throw new ApiError(503, 'El servidor no pudo conectarse con el coach de IA. Revisa la red.', 'ia_no_disponible');
   }
 
   if (respuesta.status === 429) {

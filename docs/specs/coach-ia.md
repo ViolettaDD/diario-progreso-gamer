@@ -19,7 +19,7 @@ se los envía a un modelo de lenguaje (Gemini, nivel gratuito) y devuelve un con
 | Juego inexistente | 404 | `no_encontrado` |
 | Falta `GEMINI_API_KEY` | 503 | `ia_no_disponible` |
 | Gemini sin cuota (429) | 429 | `ia_no_disponible` |
-| Gemini falla, tarda más de 20 s o responde vacío | 503 | `ia_no_disponible` |
+| Gemini falla, tarda más de 30 s, no hay conexión o responde vacío | 503 | `ia_no_disponible` |
 
 ## Reglas
 
