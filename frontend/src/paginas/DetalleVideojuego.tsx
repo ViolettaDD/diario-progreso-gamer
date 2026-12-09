@@ -4,6 +4,7 @@ import { eliminarVideojuego, marcarLogro, obtenerResumen, obtenerVideojuego } fr
 import { eliminarPartida, listarPartidasDeVideojuego } from '../api/partidasApi';
 import { EstadoCarga } from '../components/EstadoCarga';
 import { BloqueResumen } from '../components/BloqueResumen';
+import { CoachIA } from '../components/CoachIA';
 import { SeccionProgreso } from '../components/SeccionProgreso';
 import { HistorialMetas } from '../components/HistorialMetas';
 import { actualizarMeta, desactivarMeta, listarMetasDeVideojuego, obtenerProgresoSemanal } from '../api/metasApi';
@@ -221,6 +222,8 @@ export function DetalleVideojuego() {
       )}
 
       {resumen && <BloqueResumen resumen={resumen} />}
+
+      <CoachIA videojuegoId={id} />
 
       <SeccionProgreso
         progreso={progreso}

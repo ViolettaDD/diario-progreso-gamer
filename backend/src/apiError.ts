@@ -4,6 +4,7 @@ export type TipoError =
   | 'no_encontrado'
   | 'referencia_inexistente'
   | 'conflicto'
+  | 'ia_no_disponible'
   | 'interno';
 
 /** Error controlado por la API: lleva el status HTTP y un tipo legible para el cliente. */

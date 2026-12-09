@@ -89,6 +89,12 @@ export interface Resumen {
   porcentajeAvanceActual: number;
 }
 
+/** Forma de POST /api/videojuegos/:id/consejo (coach de IA, docs/specs/coach-ia.md) */
+export interface Consejo {
+  consejo: string;
+  modelo: string;
+}
+
 /* ── E2 · Metas y progreso semanal ── */
 
 /** Hito de avance de una meta (embebido; sin _id propio). */
